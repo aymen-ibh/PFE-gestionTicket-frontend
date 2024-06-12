@@ -35,21 +35,21 @@
               <li *ngIf="authService.isSuperviseur()" class="nav-item" >
                   <a class="nav-link menu-link" [routerLink]="['/home/clientManagement']" routerLinkActive="active"
                   [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
-                       <span data-key="t-apps">Clients Management</span>
+                    <i class="ri-group-line"></i><span data-key="t-apps">Clients Management</span>
                   </a>
 
               </li>
               <li *ngIf="authService.isSuperviseur()" class="nav-item">
                 <a class="nav-link menu-link" [routerLink]="['/home/managerManagement']" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
-                     <span data-key="t-apps">Managers Management</span>
+                    <i class="ri-group-line"></i><span data-key="t-apps">Managers Management</span>
                 </a>
 
                </li>
                <li *ngIf="authService.isSuperviseur()||authService.isManager()" class="nav-item">
                 <a class="nav-link menu-link" [routerLink]="['/home/ressourceManagement']" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
-                     <span data-key="t-apps">Ressources Management</span>
+                   <i class="ri-group-line"></i><span data-key="t-apps">Ressources Management</span>
                 </a>
 
               </li>
@@ -61,9 +61,16 @@
 
               </li>
               <li *ngIf="authService.isRessource()" class="nav-item">
-                <a class="nav-link menu-link" [routerLink]="['/home/ressourceTickets/',idRessource]" routerLinkActive="active"
+                <a class="nav-link menu-link" [routerLink]="['/home/ressourceTickets/',idUser]" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
-                     <span data-key="t-apps">My Tickets</span>
+                <i class="ri-ticket-line"></i><span data-key="t-apps">My Tickets</span>
+                </a>
+
+              </li>
+              <li *ngIf="authService.isManager()" class="nav-item">
+                <a class="nav-link menu-link" [routerLink]="['/home/managerTickets/',idUser]" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
+                <i class="ri-ticket-line"></i><span data-key="t-apps">Tickets List</span>
                 </a>
 
               </li>
@@ -77,7 +84,7 @@
               <li *ngIf="authService.isAdmin()" class="nav-item">
                 <a class="nav-link menu-link" [routerLink]="['/home/supervisorsList']" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
-                     <span data-key="t-apps">Supervisors List</span>
+                    <i class="ri-group-line"></i><span data-key="t-apps">Supervisors List</span>
                 </a>
 
             </li>
@@ -346,33 +353,6 @@
                   </div>
               </li>
 
-              <li class="nav-item">
-                  <a class="nav-link menu-link" href="#sidebarIcons" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarIcons">
-                      <i class="ri-compasses-2-line"></i> <span data-key="t-icons">Icons</span>
-                  </a>
-                  <div class="collapse menu-dropdown" id="sidebarIcons">
-                      <ul class="nav nav-sm flex-column">
-                          <li class="nav-item">
-                              <a href="icons-remix.html" class="nav-link"><span data-key="t-remix">Remix</span> <span class="badge badge-pill bg-info">v3.5</span></a>
-                          </li>
-                          <li class="nav-item">
-                              <a href="icons-boxicons.html" class="nav-link"><span data-key="t-boxicons">Boxicons</span> <span class="badge badge-pill bg-info">v2.1.4</span></a>
-                          </li>
-                          <li class="nav-item">
-                              <a href="icons-materialdesign.html" class="nav-link"><span data-key="t-material-design">Material Design</span> <span class="badge badge-pill bg-info">v7.2.96</span></a>
-                          </li>
-                          <li class="nav-item">
-                              <a href="icons-lineawesome.html" class="nav-link" data-key="t-line-awesome">Line Awesome</a>
-                          </li>
-                          <li class="nav-item">
-                              <a href="icons-feather.html" class="nav-link"><span data-key="t-feather">Feather</span> <span class="badge badge-pill bg-info">v4.29</span></a>
-                          </li>
-                          <li class="nav-item">
-                              <a href="icons-crypto.html" class="nav-link"> <span data-key="t-crypto-svg">Crypto SVG</span></a>
-                          </li>
-                      </ul>
-                  </div>
-              </li>
 
               <li class="nav-item">
                   <a class="nav-link menu-link" href="#sidebarMaps" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarMaps">
@@ -399,46 +379,6 @@
                   </div>
               </li>
 
-              <li class="nav-item">
-                  <a class="nav-link menu-link" href="#sidebarMultilevel" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarMultilevel">
-                      <i class="ri-share-line"></i> <span data-key="t-multi-level">Multi Level</span>
-                  </a>
-                  <div class="collapse menu-dropdown" id="sidebarMultilevel">
-                      <ul class="nav nav-sm flex-column">
-                          <li class="nav-item">
-                              <a href="#" class="nav-link" data-key="t-level-1.1"> Level 1.1 </a>
-                          </li>
-                          <li class="nav-item">
-                              <a href="#sidebarAccount" class="nav-link" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarAccount" data-key="t-level-1.2"> Level
-                                  1.2
-                              </a>
-                              <div class="collapse menu-dropdown" id="sidebarAccount">
-                                  <ul class="nav nav-sm flex-column">
-                                      <li class="nav-item">
-                                          <a href="#" class="nav-link" data-key="t-level-2.1"> Level 2.1 </a>
-                                      </li>
-                                      <li class="nav-item">
-                                          <a href="#sidebarCrm" class="nav-link" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="sidebarCrm" data-key="t-level-2.2"> Level 2.2
-                                          </a>
-                                          <div class="collapse menu-dropdown" id="sidebarCrm">
-                                              <ul class="nav nav-sm flex-column">
-                                                  <li class="nav-item">
-                                                      <a href="#" class="nav-link" data-key="t-level-3.1"> Level 3.1
-                                                      </a>
-                                                  </li>
-                                                  <li class="nav-item">
-                                                      <a href="#" class="nav-link" data-key="t-level-3.2"> Level 3.2
-                                                      </a>
-                                                  </li>
-                                              </ul>
-                                          </div>
-                                      </li>
-                                  </ul>
-                              </div>
-                          </li>
-                      </ul>
-                  </div>
-              </li>
 
           </div></div></div></div><div class="simplebar-placeholder" style="width: 249px; height: 1086px;"></div></div><div class="simplebar-track simplebar-horizontal" style="visibility: hidden;"><div class="simplebar-scrollbar" style="width: 0px; display: none; transform: translate3d(0px, 0px, 0px);"></div></div><div class="simplebar-track simplebar-vertical" style="visibility: hidden;"><div class="simplebar-scrollbar" style="height: 0px; display: none;"></div></div></ul>
       </div>

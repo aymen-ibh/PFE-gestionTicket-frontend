@@ -10,11 +10,11 @@ export class SidbarComponent implements OnInit {
 
   isCollapsed = true;
   role=localStorage.getItem('role')
-  idRessource: any;
+  idUser: any;
   constructor(public authService: AuthService) { }
 
   ngOnInit(): void {
-    this.idRessource = this.authService.getUserId();
+    this.idUser = this.authService.getUserId();
   }
 
 }
