@@ -1,0 +1,9 @@
+.image-pprofile{
+  width: 100%; /* ou une autre valeur selon vos besoins */
+  height: 100%; /* Assurez-vous que width et height sont égaux pour un cercle parfait */
+  border-radius: 50%; /* Cela rendra l'image complètement arrondie */
+  object-fit: cover;
+  display: block;
+  margin: auto;
+  border-radius: 50%;
+}

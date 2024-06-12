@@ -1,0 +1,54 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { Ticket } from '../model/ticket';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class TicketService {
+
+  private host: string = environment.apiUrl;
+  constructor(private http: HttpClient) { }
+
+  public addTicket(idProjet: number, ticket: Ticket){
+    return this.http.post<Ticket>(`${this.host}/ticket/${idProjet}/addTicket`, ticket);
+  }
+
+  public getTicketsByProjectAndEtat(idProjet: number, etat: string): Observable<Ticket[]>{
+    let params = new HttpParams();
+    if (etat) {
+      params = params.set('etat', etat);
+    }
+    return this.http.get<Ticket[]>(`${this.host}/ticket/${idProjet}/listTickets`, { params })
+  }
+
+  public getTicketsByRessourceAndEtat(idRessource: number, etat: string): Observable<Ticket[]>{
+    let params = new HttpParams();
+    if (etat) {
+      params = params.set('etat', etat);
+    }
+    return this.http.get<Ticket[]>(`${this.host}/ticket/byRessource/${idRessource}`, {params});
+  }
+
+  public getTicketsByManager(idManager: number): Observable<Ticket[]>{
+    return this.http.get<Ticket[]>(`${this.host}/ticket/byManager/${idManager}`);
+  }
+
+  public getTicketById(idTicket: number){
+    return this.http.get<Ticket>(`${this.host}/ticket/${idTicket}`);
+  }
+
+  public assignRessourceToTicket(idTicket: number, idRessource: number): Observable<any>{
+    return this.http.put<Ticket>(`${this.host}/ticket/${idTicket}/assign/${idRessource}`, {});
+  }
+
+  public unassignRessourceFromTicket(idticket: number): Observable<any>{
+    return this.http.put<Ticket>(`${this.host}/ticket/${idticket}/unassign`, {});
+  }
+
+  public updateTicket(idTicket: number, ticket: Ticket): Observable<Ticket>{
+    return this.http.put<Ticket>(`${this.host}/ticket/updateTicket/${idTicket}`, ticket);
+  }
+}

@@ -1,0 +1,18 @@
+.button-container {
+  text-align: center;
+  margin: 20px;
+}
+
+/* Styles pour les écrans plus petits que 600 pixels (par exemple, les smartphones) */
+@media only screen and (max-width: 600px) {
+  .mobile-only {
+      display: inline-block;
+  }
+}
+
+/* Styles pour les écrans plus grands que 600 pixels (non-smartphones) */
+@media only screen and (min-width: 601px) {
+  .mobile-only {
+      display: none;
+  }
+}
