@@ -60,6 +60,13 @@
                 </a>
 
               </li>
+              <li *ngIf="authService.isRessource()" class="nav-item">
+                <a class="nav-link menu-link" [routerLink]="['/home/ressourceTickets/',idRessource]" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
+                     <span data-key="t-apps">My Tickets</span>
+                </a>
+
+              </li>
               <li *ngIf="authService.isAdmin()" class="nav-item">
                 <a class="nav-link menu-link" [routerLink]="['/home/societiesList']" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
