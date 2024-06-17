@@ -112,8 +112,8 @@ export class AuthService {
     return idSociete ? parseInt(idSociete) : null;
   }
 
-  public getUserId(): number | null {
-    const userId = this.storage.getItem('userId');
+  getUserId(): number | null {
+    const userId = localStorage.getItem('userId');
     return userId ? parseInt(userId) : null;
   }
 

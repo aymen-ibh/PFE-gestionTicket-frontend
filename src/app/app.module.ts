@@ -42,6 +42,7 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { RessourceTicketsComponent } from './frontoffice/ticket/ressource-tickets/ressource-tickets.component';
 import { ManagerTicketsComponent } from './frontoffice/ticket/manager-tickets/manager-tickets.component';
 import { MyProfileComponent } from './frontoffice/my-profile/my-profile.component';
+import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/client-tickets.component';
 
 
 
@@ -76,6 +77,7 @@ import { MyProfileComponent } from './frontoffice/my-profile/my-profile.componen
     RessourceTicketsComponent,
     ManagerTicketsComponent,
     MyProfileComponent,
+    ClientTicketsComponent,
   ],
   imports: [
     BrowserModule,

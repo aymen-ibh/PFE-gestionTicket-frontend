@@ -23,6 +23,7 @@ import { TicketDetailsComponent } from './frontoffice/ticket/ticket-details/tick
 import { RessourceTicketsComponent } from './frontoffice/ticket/ressource-tickets/ressource-tickets.component';
 import { ManagerTicketsComponent } from './frontoffice/ticket/manager-tickets/manager-tickets.component';
 import { MyProfileComponent } from './frontoffice/my-profile/my-profile.component';
+import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/client-tickets.component';
 
 const routes: Routes = [
   {path: '', component: LoginComponent},
@@ -47,7 +48,8 @@ const routes: Routes = [
   {path: ':idProjet/ticket-management', component: TicketManagementComponent},
   {path: 'ticket-management/:idTicket', component: TicketDetailsComponent},
   {path: 'ressourceTickets/:idRessource', component: RessourceTicketsComponent},
-  {path: 'managerTickets/:idManager', component: ManagerTicketsComponent}
+  {path: 'managerTickets/:idManager', component: ManagerTicketsComponent},
+  {path: 'clientTickets/:idClient', component: ClientTicketsComponent}
   ]},
 // list ticket by ressource
 // list ticket by manager

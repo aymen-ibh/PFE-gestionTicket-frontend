@@ -1,5 +1,5 @@
 import { CustomToastServiceService } from "../service/custom-toast-service.service";
-import { ERROR_LOGIN, SUCCESS_ADD_TICKET, SUCCESS_ASSIGN_RESSOURCE } from "./constants";
+import { ERROR_LOGIN, SUCCESS_ADD_PROJECT, SUCCESS_ADD_TICKET, SUCCESS_ASSIGN_RESSOURCE } from "./constants";
 import { messages } from "./messages";
 
 export class MessageHandle {
@@ -11,6 +11,10 @@ export class MessageHandle {
   static handleSuccAddTicket(customToastService: CustomToastServiceService) {
     console.log('work')
     customToastService.success(messages.get(SUCCESS_ADD_TICKET) ?? "");
+  }
+
+  static handleSuccAddProject(customToastService: CustomToastServiceService) {
+    customToastService.success(messages.get(SUCCESS_ADD_PROJECT) ?? "");
   }
 
   static handleSuccAssignRessource(customToastService: CustomToastServiceService) {

@@ -8,6 +8,9 @@ import { ProjetService } from 'src/app/services/projet.service';
 import * as ClassicEditor from '@ckeditor/ckeditor5-build-classic';
 import { ManagerService } from 'src/app/services/manager.service';
 import { Manager } from 'src/app/model/manager';
+import { MessageHandle } from 'src/app/errors/message-handle';
+import { CustomToastServiceService } from 'src/app/service/custom-toast-service.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-project-create',
@@ -24,11 +27,13 @@ export class ProjectCreateComponent implements OnInit {
   projectForm: FormGroup;
   public Editor:any = ClassicEditor;
 
-  constructor(private projetService: ProjetService,
+  constructor(private router: Router,
+              private projetService: ProjetService,
               private fb: FormBuilder,
               private clientService: ClientService,
               private managerService: ManagerService,
-              private authService: AuthService) {
+              private authService: AuthService,
+              private customToastService: CustomToastServiceService) {
 
                 this.projectForm = this.fb.group({
                   nomProjet: [''],
@@ -81,6 +86,8 @@ export class ProjectCreateComponent implements OnInit {
     this.projetService.addProject(this.projectForm.value).subscribe(
       (response) =>{
         console.log("Projet ajouté avec succés!");
+        this.router.navigateByUrl('/home/projectsManagement');
+        MessageHandle.handleSuccAddProject(this.customToastService);
       },
       (error) =>{
         console.log("Erreur lors de l/'ajout du projet!!!");

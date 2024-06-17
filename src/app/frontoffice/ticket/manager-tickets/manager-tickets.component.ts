@@ -17,11 +17,11 @@ export class ManagerTicketsComponent implements OnInit {
               private route: ActivatedRoute){}
 
   ngOnInit(): void {
-    this.loadManagerRessources();
+    this.loadManagerTickets();
   }
 
-  loadManagerRessources(){
-    const idManager = this.route.snapshot.paramMap.get('idManager');
+  loadManagerTickets(){
+    const idManager = localStorage.getItem('userId');
     this.ticketService.getTicketsByManager(Number(idManager)).subscribe(
       data => {
         this.managerTickets = data;

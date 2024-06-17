@@ -18,8 +18,8 @@ export class SocieteService {
     return this.http.get<Societe[]>(`${this.host}/societe`);
   }
 
-  public getSociety(idSuperviseur: number):Observable<any>{
-    return this.http.get<Societe>(`${this.host}/societe/${idSuperviseur}`);
+  public getSociety(idSociete: number):Observable<any>{
+    return this.http.get<Societe>(`${this.host}/societe/${idSociete}`);
   }
 
   public filterSocieties(criteria: SocieteFilterCriteria):Observable<any>{

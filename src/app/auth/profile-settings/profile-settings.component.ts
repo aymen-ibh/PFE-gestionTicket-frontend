@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
+import { User } from 'src/app/model/user';
+import { UserServiceService } from 'src/app/services/user-service.service';
+import { error } from 'jquery';
 
 function passwordMatchValidator(g: FormGroup) {
   return g.get('newPassword')!.value === g.get('confirmPassword')!.value
@@ -15,8 +18,11 @@ function passwordMatchValidator(g: FormGroup) {
 export class ProfileSettingsComponent implements OnInit {
 
   passwordForm!: FormGroup;
+  user!: User;
 
-  constructor(private fb: FormBuilder, private authService: AuthService) {
+  constructor(private fb: FormBuilder, private authService: AuthService,
+              private userService: UserServiceService
+  ) {
     this.passwordForm = this.fb.group({
       currentPassword: ['', [Validators.required]],
       newPassword: ['', [Validators.required, Validators.minLength(5)]],
@@ -25,6 +31,19 @@ export class ProfileSettingsComponent implements OnInit {
    }
 
   ngOnInit(): void {
+    this.getUser();
+  }
+
+  getUser(){
+    const idUser = localStorage.getItem('userId');
+    const role = this.authService.getRole();
+    this.userService.getUser(Number(idUser), role).subscribe(
+      data =>{
+        this.user = data;
+      }, error => {
+        console.log("User not found!!");
+      }
+    );
   }
 
   public onSubmit(){

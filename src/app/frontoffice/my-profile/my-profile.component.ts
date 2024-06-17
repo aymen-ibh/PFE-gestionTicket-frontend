@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { error } from 'jquery';
 import { AuthService } from 'src/app/auth/auth.service';
+import { Societe } from 'src/app/model/societe';
 import { User } from 'src/app/model/user';
+import { SocieteService } from 'src/app/services/societe.service';
 import { UserServiceService } from 'src/app/services/user-service.service';
 
 @Component({
@@ -13,9 +15,11 @@ export class MyProfileComponent implements OnInit {
 
   user!: any;
   role!: string;
+  societe!: Societe;
 
-  constructor(private authService: AuthService,
-              private userService: UserServiceService
+  constructor(public authService: AuthService,
+              private userService: UserServiceService,
+              private societeService: SocieteService
   ){}
 
   ngOnInit(): void {
@@ -31,6 +35,18 @@ export class MyProfileComponent implements OnInit {
         }
       )
     }
+    this.getSociete();
+  }
+
+  getSociete(){
+    const idSociete = localStorage.getItem('idSociete');
+    this.societeService.getSociety(Number(idSociete)).subscribe(
+      data =>{
+        this.societe = data;
+      }, error =>{
+        console.log("Error while loading data!!");
+      }
+    );
   }
 
 }

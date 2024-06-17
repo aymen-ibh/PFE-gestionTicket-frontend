@@ -137,17 +137,17 @@ export class TicketManagementComponent implements OnInit {
   }
 
   onAddTicket(){
-   // const idProjet = this.route.snapshot.paramMap.get('idProjet');
-    // this.ticketService.addTicket(Number(idProjet), this.ticketForm.value).subscribe(
-    //   reponse => {
+     const idProjet = this.route.snapshot.paramMap.get('idProjet');
+     this.ticketService.addTicket(Number(idProjet), this.ticketForm.value).subscribe(
+       reponse => {
 
-    //     console.log("ticket succesfully added!");
-    //     this.closeModal();
-    //   },
-    //   error => {
-    //     console.log("Error while adding ticket!!!");
-    //   }
-    // )
+         console.log("ticket succesfully added!");
+         this.closeModal();
+       },
+       error => {
+         console.log("Error while adding ticket!!!");
+       }
+     )
     MessageHandle.handleSuccAddTicket(this.customToastService);
 
   }

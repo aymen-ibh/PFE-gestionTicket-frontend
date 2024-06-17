@@ -36,6 +36,10 @@ export class TicketService {
     return this.http.get<Ticket[]>(`${this.host}/ticket/byManager/${idManager}`);
   }
 
+  public getTicketsByClient(idClient: number): Observable<Ticket[]>{
+    return this.http.get<Ticket[]>(`${this.host}/ticket/byClient/${idClient}`);
+  }
+
   public getTicketById(idTicket: number){
     return this.http.get<Ticket>(`${this.host}/ticket/${idTicket}`);
   }

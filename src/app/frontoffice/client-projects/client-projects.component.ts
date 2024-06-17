@@ -45,7 +45,7 @@ export class ClientProjectsComponent implements OnInit {
 
   viewProjectOverview(idProjet: number, event: MouseEvent) {
     event.preventDefault();
-    this.router.navigate(['/project-overview', idProjet]);
+    this.router.navigate(['/home/project-overview', idProjet]);
   }
 
 }
