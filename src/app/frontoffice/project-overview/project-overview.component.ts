@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService } from 'src/app/auth/auth.service';
 import { Projet } from 'src/app/model/projet';
 import { ProjetService } from 'src/app/services/projet.service';
 
@@ -14,7 +15,8 @@ export class ProjectOverviewComponent implements OnInit {
 
   constructor(private route: ActivatedRoute,
               private projectService: ProjetService,
-              private router: Router) { }
+              private router: Router,
+              public authService: AuthService) { }
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
@@ -37,6 +39,10 @@ export class ProjectOverviewComponent implements OnInit {
     event.preventDefault();
     this.router.navigateByUrl(`/home/${idProjet}/ticket-management`);
 
+  }
+  public viewAllProjectTickets(idProjet: number, event: MouseEvent){
+    event.preventDefault();
+    this.router.navigateByUrl(`/home/projectTickets/${idProjet}`);
   }
 
 }

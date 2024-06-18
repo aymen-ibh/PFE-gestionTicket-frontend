@@ -30,7 +30,7 @@ export class ProjectsManagementComponent implements OnInit, AfterViewInit {
               private managerService: ManagerService,
               private clientService: ClientService,
               private router: Router,
-              private authService: AuthService,
+              public authService: AuthService,
               private fbFilter: FormBuilder) {
                 this.filterForm = this.fbFilter.group({
                   managerId: [null],
@@ -59,7 +59,7 @@ export class ProjectsManagementComponent implements OnInit, AfterViewInit {
     const idSociete = this.authService.getIdSociete()
     this.projetService.getAllProjects(Number(idSociete)).subscribe(
       data => {
-        this.listProjects = data;
+        this.listProjects = data.filter(p=>p.manager.userId==localStorage.getItem('userId'));
         console.log("liste des projets : ",this.listProjects);
       },
       error => {

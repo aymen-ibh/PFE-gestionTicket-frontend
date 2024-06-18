@@ -622,8 +622,11 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="mt-2 text-center">
+                                                        <div *ngIf="authService.isRessource()" class="mt-2 text-center">
                                                             <button type="button" (click)="viewTickets(project.idProjet, $event)" class="btn btn-success">View tickets</button>
+                                                        </div>
+                                                        <div *ngIf="authService.isClient()||authService.isManager()" class="mt-2 text-center">
+                                                          <button type="button" (click)="viewAllProjectTickets(project.idProjet, $event)" class="btn btn-success">View tickets</button>
                                                         </div>
                                                     </div>
                                                 </div>

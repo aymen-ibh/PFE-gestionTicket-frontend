@@ -43,6 +43,7 @@ import { RessourceTicketsComponent } from './frontoffice/ticket/ressource-ticket
 import { ManagerTicketsComponent } from './frontoffice/ticket/manager-tickets/manager-tickets.component';
 import { MyProfileComponent } from './frontoffice/my-profile/my-profile.component';
 import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/client-tickets.component';
+import { ProjectTicketsListComponent } from './frontoffice/ticket/project-tickets-list/project-tickets-list.component';
 
 
 
@@ -78,6 +79,7 @@ import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/clie
     ManagerTicketsComponent,
     MyProfileComponent,
     ClientTicketsComponent,
+    ProjectTicketsListComponent,
   ],
   imports: [
     BrowserModule,

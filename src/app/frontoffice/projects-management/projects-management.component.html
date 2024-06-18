@@ -30,7 +30,7 @@
                     <!-- end page title -->
 
                     <div class="row g-4 mb-3">
-                        <div class="col-sm-auto">
+                        <div *ngIf="authService.isSuperviseur()" class="col-sm-auto">
                             <div>
                                 <a href="/home/project-create" class="btn btn-success"><i class="ri-add-line align-bottom me-1"></i> Add New</a>
                             </div>
