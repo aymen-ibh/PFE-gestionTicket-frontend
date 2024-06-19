@@ -136,6 +136,7 @@ export class TicketDetailsComponent {
       this.ticketService.updateTicket(Number(idTicket), this.ticket).subscribe({
         next: (updatedTicket) => {
           console.log('Ticket mis à jour', updatedTicket);
+          MessageHandle.handleSuccTicketsStatusChanged(this.customToastService);
         },
         error: (error) => {
           console.error('Error while updating ticket', error);

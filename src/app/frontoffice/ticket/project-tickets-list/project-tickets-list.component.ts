@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import * as bootstrap from 'bootstrap';
 import { AuthService } from 'src/app/auth/auth.service';
+import { MessageHandle } from 'src/app/errors/message-handle';
 import { Ticket } from 'src/app/model/ticket';
+import { CustomToastServiceService } from 'src/app/service/custom-toast-service.service';
 import { TicketService } from 'src/app/services/ticket.service';
 
 @Component({
@@ -12,16 +16,65 @@ import { TicketService } from 'src/app/services/ticket.service';
 export class ProjectTicketsListComponent implements OnInit {
 
   projectTickets!:Ticket[]
+  ticketForm!: FormGroup;
 
   constructor(private ticketService: TicketService,
               private route: ActivatedRoute,
               private router: Router,
+              private fb: FormBuilder,
+              private customToastService: CustomToastServiceService,
               public authService: AuthService
   ){}
 
   ngOnInit(): void {
     this.loadProjectTickets();
+    this.initForm();
   }
+
+  initForm(){
+    this.ticketForm = this.fb.group({
+      nomTicket: ['',
+        Validators.compose([
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(100),
+      ]),
+    ],
+      descriptionTicket: ['',
+        Validators.compose([
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(100),
+      ]),
+    ]
+    })
+  }
+
+  onAddTicket(){
+    const idProjet = this.route.snapshot.paramMap.get('idProjet');
+    this.ticketService.addTicket(Number(idProjet), this.ticketForm.value).subscribe(
+      reponse => {
+
+        console.log("ticket succesfully added!");
+        this.closeModal();
+      },
+      error => {
+        console.log("Error while adding ticket!!!");
+      }
+    )
+   MessageHandle.handleSuccAddTicket(this.customToastService);
+
+ }
+ closeModal(): void{
+  const modalElement = document.getElementById('showModal') as HTMLElement;
+  const modalInstance = bootstrap.Modal.getInstance(modalElement);
+  modalInstance?.hide();
+  let backdrop = document.querySelector('.modal-backdrop');
+  if (backdrop) {
+     backdrop.remove();
+  }
+  document.body.classList.remove('modal-open');
+}
 
   loadProjectTickets(){
     const idProjet = this.route.snapshot.paramMap.get('idProjet');
