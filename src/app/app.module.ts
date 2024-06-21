@@ -44,6 +44,7 @@ import { ManagerTicketsComponent } from './frontoffice/ticket/manager-tickets/ma
 import { MyProfileComponent } from './frontoffice/my-profile/my-profile.component';
 import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/client-tickets.component';
 import { ProjectTicketsListComponent } from './frontoffice/ticket/project-tickets-list/project-tickets-list.component';
+import { ProgressBarModule } from 'primeng/progressbar';
 
 
 
@@ -93,7 +94,8 @@ import { ProjectTicketsListComponent } from './frontoffice/ticket/project-ticket
     MaterialModule,
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
-    DragDropModule
+    DragDropModule,
+    ProgressBarModule
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

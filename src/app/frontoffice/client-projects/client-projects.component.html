@@ -82,7 +82,7 @@
                                             </div>
                                             <div class="flex-grow-1">
                                                 <h5 class="mb-1 fs-15"><a href="#" (click)="viewProjectOverview(project.idProjet, $event)" class="text-body">{{project.nomProjet}}</a></h5>
-                                                <p class="text-muted text-truncate-two-lines mb-3">Create a Brand logo design for a velzon admin.</p>
+                                                <p class="text-muted text-truncate-two-lines mb-3" [innerHTML]="project.descriptionProjet"></p>
                                             </div>
                                         </div>
                                         <div class="d-flex mb-3">
@@ -136,7 +136,7 @@
                                         </div>
                                         <div class="flex-shrink-0">
                                             <div class="text-muted">
-                                                <i class="ri-calendar-event-fill me-1 align-bottom"></i> 10 Jul, 2021
+                                                <i class="ri-calendar-event-fill me-1 align-bottom"></i> {{project.datedebutProjet | date : 'd MMM, y'}}
                                             </div>
                                         </div>
 

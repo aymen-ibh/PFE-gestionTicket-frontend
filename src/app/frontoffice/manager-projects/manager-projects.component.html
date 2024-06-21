@@ -54,7 +54,9 @@
                                     <div class="d-flex flex-column h-100">
                                         <div class="d-flex">
                                             <div class="flex-grow-1">
-                                                <p class="text-muted mb-4">Updated 3hrs ago</p>
+                                                <p *ngIf="project.projetUpdateDate" class="text-muted mb-4">
+                                                  Updated {{project.projetCreationDate | date : 'd MMM, y'}}
+                                                </p>
                                             </div>
                                             <div class="flex-shrink-0">
                                                 <div class="d-flex gap-1 align-items-center">
@@ -88,7 +90,7 @@
                                             </div>
                                             <div class="flex-grow-1">
                                                 <h5 class="mb-1 fs-15"><a href="#" (click)="viewProjectOverview(project.idProjet, $event)" class="text-body">{{project.nomProjet}}</a></h5>
-                                                <p class="text-muted text-truncate-two-lines mb-3">Create a Brand logo design for a velzon admin.</p>
+                                                <p class="text-muted text-truncate-two-lines mb-3" [innerHTML]="project.descriptionProjet"></p>
                                             </div>
                                         </div>
                                         <div class="d-flex mb-3">
@@ -111,11 +113,11 @@
                                                 <div>Progress</div>
                                             </div>
                                             <div class="flex-shrink-0">
-                                                <div>95%</div>
+                                              <div>{{ calculateProgress(project.tickets) | number: '1.0-0' }}%</div>
                                             </div>
                                         </div>
                                         <div class="progress progress-sm animated-progress">
-                                            <div class="progress-bar bg-success" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100" style="width: 95%;"></div><!-- /.progress-bar -->
+                                            <div class="progress-bar bg-success" role="progressbar" [attr.aria-valuenow]="calculateProgress(project.tickets)"  aria-valuemin="0" aria-valuemax="100" [ngStyle]="{'width': calculateProgress(project.tickets) + '%'}"></div><!-- /.progress-bar -->
                                         </div><!-- /.progress -->
                                         </div>
                                     </div>
@@ -142,7 +144,7 @@
                                         </div>
                                         <div class="flex-shrink-0">
                                             <div class="text-muted">
-                                                <i class="ri-calendar-event-fill me-1 align-bottom"></i> 10 Jul, 2021
+                                                <i class="ri-calendar-event-fill me-1 align-bottom"></i> {{project.datedebutProjet | date : 'd MMM, y'}}
                                             </div>
                                         </div>
 

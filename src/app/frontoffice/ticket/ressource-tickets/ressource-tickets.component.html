@@ -29,11 +29,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="row g-2">
-                                <div class="col-lg-auto">
-                                    <div class="hstack gap-2">
-                                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createboardModal"><i class="ri-add-line align-bottom me-1"></i> Create Board</button>
-                                    </div>
-                                </div>
+
                                 <!--end col-->
                                 <div class="col-lg-3 col-auto">
                                     <div class="search-box">
@@ -120,7 +116,7 @@
                                                         <h6 class="text-muted mb-0"><span class="text-secondary">15%</span> of 100%</h6>
                                                     </div>
                                                     <div class="flex-shrink-0">
-                                                        <span class="text-muted">03 Jan, 2022</span>
+                                                        <span class="text-muted">{{ticketAffected.ticketCreationDate | date : 'd MMM, y'}}</span>
                                                     </div>
                                                 </div>
                                                 <div class="progress rounded-3 progress-sm">
@@ -236,7 +232,7 @@
                                         <div class="card-footer border-top-dashed">
                                             <div class="d-flex">
                                                 <div class="flex-grow-1">
-                                                    <span class="text-muted"><i class="ri-time-line align-bottom"></i> 07 Jan, 2022</span>
+                                                    <span class="text-muted"><i class="ri-time-line align-bottom"></i> {{ticketToDo.projet.dateFinProjet| date : 'd MMM, y'}}</span>
                                                 </div>
                                                 <div class="flex-shrink-0">
                                                     <ul class="link-inline mb-0">

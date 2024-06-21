@@ -53,8 +53,15 @@
                 </a>
 
               </li>
-              <li *ngIf="authService.isManager()||authService.isSuperviseur()" class="nav-item">
+              <li *ngIf="authService.isSuperviseur()" class="nav-item">
                 <a class="nav-link menu-link" [routerLink]="['/home/projectsManagement']" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
+                   <i class="ri-stack-line"></i><span data-key="t-apps">Projects Management</span>
+                </a>
+
+              </li>
+              <li *ngIf="authService.isManager()" class="nav-item">
+                <a class="nav-link menu-link" [routerLink]="['manager-projects',idUser]" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact: true}"  role="button" aria-expanded="false" aria-controls="sidebarApps">
                    <i class="ri-stack-line"></i><span data-key="t-apps">Projects Management</span>
                 </a>
