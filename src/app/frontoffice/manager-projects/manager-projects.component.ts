@@ -4,6 +4,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 import { Projet } from 'src/app/model/projet';
 import { Ticket } from 'src/app/model/ticket';
 import { ProjetService } from 'src/app/services/projet.service';
+import { TicketService } from 'src/app/services/ticket.service';
 
 @Component({
   selector: 'app-manager-projects',
@@ -19,6 +20,7 @@ export class ManagerProjectsComponent implements OnInit {
   filterText: any;
 
   constructor(private projetService: ProjetService,
+              private ticketService: TicketService,
               private router: Router,
               private authService: AuthService,
               private route: ActivatedRoute) { }
@@ -36,7 +38,11 @@ export class ManagerProjectsComponent implements OnInit {
     this.projetService.getManagerProjects(idManager).subscribe(
       data => {
         this.listProjects = data;
-        console.log("liste des projets : ",this.listProjects);
+        this.listProjects.forEach(project => {
+          this.ticketService.getTicketsByProject(project.idProjet).subscribe((tickets: Ticket[])=>{
+            project.progressPercentage = this.calculateProgress(tickets);
+          });
+        });
       },
       error => {
         console.log("Une erreur est survenur lors de la récuperation des projets",error);
@@ -50,13 +56,11 @@ export class ManagerProjectsComponent implements OnInit {
   }
 
 
-  calculateProgress(tickets: Ticket[]): number{
-    const relevantstatuses = ['TO_DO', 'IN_PROGRESS', 'DONE'];
-    const relevantTickets = tickets.filter(ticket =>relevantstatuses.includes(ticket.etat.toUpperCase()));
+  calculateProgress(tickets: Ticket[]): number {
+    const relevantStatuses = ['ACCEPTED_CLIENT','ACCEPTED_MANAGER','PENDING','AFFECTED','TO_DO', 'IN_PROGRESS', 'DONE'];
+    const relevantTickets = tickets.filter(ticket => relevantStatuses.includes(ticket.etat.toUpperCase()));
     const totalRelevantTickets = relevantTickets.length;
     const doneTickets = relevantTickets.filter(ticket => ticket.etat.toUpperCase() === 'DONE').length;
-    console.log('Total Relevant Tickets:', totalRelevantTickets);
-    console.log('Done Tickets:', doneTickets);
     return totalRelevantTickets > 0 ? (doneTickets / totalRelevantTickets) * 100 : 0;
   }
 }

@@ -51,6 +51,22 @@
                                           <option *ngFor="let etat of listEtat" [value]="etat.value">{{etat.label}}</option>
                                         </select>
                                     </div>
+
+                                    <div *ngIf="ticket && showBudgetField(ticket)" class="mb-4">
+                                      <form [formGroup]="budgetForm" (ngSubmit)="onUpdateTicket()">
+                                      <label for="budget" class="form-label">Budget :</label>
+                                      <div class="input-group">
+                                        <input type="number" formControlName="budget"  id="budget" class="form-control">
+                                        <select formControlName="currency"  id="currency" class="form-select" style="max-width: 100px;">
+                                          <option [value]="'TND'">TND</option>
+                                          <option [value]="'EUR'">EUR</option>
+                                          <option [value]="'USD'">USD</option>
+                                        </select>
+
+                                      </div>
+                                     </form>
+                                    </div>
+
                                     <div class="mb-4">
                                       <select [(ngModel)]="selectedIdRessource" type="number" class="form-control" *ngIf="isAfected">
                                         <option [ngValue]="null">Choose Ressource..</option>
@@ -78,9 +94,9 @@
                                                     <td class="fw-medium">Project Name</td>
                                                     <td>{{ticket.projet.nomProjet}}</td>
                                                 </tr>
-                                                <tr>
-                                                    <td class="fw-medium">Priority</td>
-                                                    <td><span class="badge bg-danger-subtle text-danger">High</span></td>
+                                                <tr *ngIf="ticket.etat === 'ACCEPTED_MANAGER' && userRole === 'CLIENT'">
+                                                    <td class="fw-medium">Budget</td>
+                                                    <td><span class="badge bg-danger-subtle text-danger">{{ticket.budget}} {{ticket.currency}}</span></td>
                                                 </tr>
                                                 <tr>
                                                     <td class="fw-medium">Status</td>

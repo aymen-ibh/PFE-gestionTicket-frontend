@@ -113,11 +113,11 @@
                                                 <div>Progress</div>
                                             </div>
                                             <div class="flex-shrink-0">
-                                              <div>{{ calculateProgress(project.tickets) | number: '1.0-0' }}%</div>
+                                              <div>{{ project.progressPercentage | number: '1.0-2' }}%</div>
                                             </div>
                                         </div>
                                         <div class="progress progress-sm animated-progress">
-                                            <div class="progress-bar bg-success" role="progressbar" [attr.aria-valuenow]="calculateProgress(project.tickets)"  aria-valuemin="0" aria-valuemax="100" [ngStyle]="{'width': calculateProgress(project.tickets) + '%'}"></div><!-- /.progress-bar -->
+                                            <div class="progress-bar bg-success" role="progressbar" [attr.aria-valuenow]="project.progressPercentage"   aria-valuemin="0" aria-valuemax="100" [style.width.%]="project.progressPercentage" ></div><!-- /.progress-bar -->
                                         </div><!-- /.progress -->
                                         </div>
                                     </div>

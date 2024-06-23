@@ -14,4 +14,5 @@ export class Projet {
   client!: Client;
 
   manager!: Manager;
+  progressPercentage?: number;
 }

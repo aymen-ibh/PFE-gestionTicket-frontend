@@ -1,7 +1,9 @@
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Output, ViewChild } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { error } from 'jquery';
 import { ToastrService } from 'ngx-toastr';
+import { AuthService } from 'src/app/auth/auth.service';
 import { MessageHandle } from 'src/app/errors/message-handle';
 import { Ressource } from 'src/app/model/ressource';
 import { Ticket } from 'src/app/model/ticket';
@@ -23,12 +25,20 @@ export class TicketDetailsComponent {
   private storage = localStorage;
   isAfected=false;
   selectedIdRessource!: number;
+  userRole:string = '';
+  budgetForm!: FormGroup;
   constructor(private ticketService: TicketService,
+              private authService: AuthService,
               private ressourceService: RessourceService,
               private route: ActivatedRoute,
               private cd: ChangeDetectorRef,
               private customToastService: CustomToastServiceService,
-              private toastr: ToastrService){
+              private toastr: ToastrService,
+              private fb: FormBuilder){
+                this.budgetForm = this.fb.group({
+                  budget: ['', [Validators.required, Validators.min(0)]],
+                  currency: ['TND']
+                });
   }
 
   ngOnInit(): void {
@@ -39,6 +49,11 @@ export class TicketDetailsComponent {
     this.loadTicketDetails();
     this.loadTicketRessources();
     this.loadAvailableRessources();
+    this.userRole = this.authService.getRole();
+  }
+
+  showBudgetField(ticket: Ticket): boolean{
+    return ticket.etat === 'ACCEPTED_MANAGER' && this.userRole === 'MANAGER';
   }
 
   @HostListener('document:click', ['$event'])
@@ -133,6 +148,8 @@ export class TicketDetailsComponent {
 
   onUpdateTicket(): void {
     const idTicket = this.route.snapshot.paramMap.get('idTicket');
+    this.ticket.budget = this.budgetForm.get('budget')?.value;
+    this.ticket.currency = this.budgetForm.get('currency')?.value;
       this.ticketService.updateTicket(Number(idTicket), this.ticket).subscribe({
         next: (updatedTicket) => {
           console.log('Ticket mis à jour', updatedTicket);

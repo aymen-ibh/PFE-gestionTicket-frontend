@@ -59,6 +59,7 @@ export class ProjectTicketsListComponent implements OnInit {
         this.closeModal();
         MessageHandle.handleSuccAddTicket(this.customToastService);
         this.loadProjectTickets();
+        this.initForm();
       },
       error => {
         console.log("Error while adding ticket!!!");

@@ -7,6 +7,8 @@ export class Ticket {
   etat!: any;
   ticketCreationDate!: Date;
   ticketUpdateDate!: Date;
+  budget!: number;
+  currency!: string;
   projet!: Projet;
   historiques!: any;
 }

@@ -1,7 +1,6 @@
 import { CdkDragDrop, moveItemInArray, transferArrayItem } from '@angular/cdk/drag-drop';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { error } from 'jquery';
 import { Ticket } from 'src/app/model/ticket';
 import { TicketService } from 'src/app/services/ticket.service';
 
@@ -97,6 +96,7 @@ export class RessourceTicketsComponent implements OnInit {
 
   updateTicketStatus(idTicket: number, ticket: Ticket) {
     idTicket = ticket.idTicket;
+    console.log('Updating ticket:', ticket);
     this.ticketService.updateTicket(idTicket, ticket).subscribe(
       resp => {
         console.log('Ticket updated successfully!');
