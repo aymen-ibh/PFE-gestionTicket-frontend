@@ -35,10 +35,7 @@ export class TicketDetailsComponent {
               private customToastService: CustomToastServiceService,
               private toastr: ToastrService,
               private fb: FormBuilder){
-                this.budgetForm = this.fb.group({
-                  budget: ['', [Validators.required, Validators.min(0)]],
-                  currency: ['TND']
-                });
+
   }
 
   ngOnInit(): void {
@@ -50,6 +47,14 @@ export class TicketDetailsComponent {
     this.loadTicketRessources();
     this.loadAvailableRessources();
     this.userRole = this.authService.getRole();
+    this.initForm();
+  }
+
+  initForm(){
+    this.budgetForm = this.fb.group({
+      budget: ['', [Validators.required, Validators.min(0)]],
+      currency: ['TND']
+    });
   }
 
   showBudgetField(ticket: Ticket): boolean{
@@ -148,8 +153,17 @@ export class TicketDetailsComponent {
 
   onUpdateTicket(): void {
     const idTicket = this.route.snapshot.paramMap.get('idTicket');
-    this.ticket.budget = this.budgetForm.get('budget')?.value;
-    this.ticket.currency = this.budgetForm.get('currency')?.value;
+    if (this.budgetForm && this.budgetForm.get('budget') && this.budgetForm.get('currency')){
+      if (this.ticket.etat === 'ACCEPTED_MANAGER' || this.selectedEtat === 'ACCEPTED_MANAGER' && this.userRole === 'MANAGER'){
+        const budgetValue = this.budgetForm.get('budget')?.value;
+        const currencyValue = this.budgetForm.get('currency')?.value;
+        console.log('Budget:', budgetValue, 'Currency:', currencyValue);
+
+        this.ticket.budget = budgetValue;
+        this.ticket.currency = currencyValue;
+      }
+    }
+
       this.ticketService.updateTicket(Number(idTicket), this.ticket).subscribe({
         next: (updatedTicket) => {
           console.log('Ticket mis à jour', updatedTicket);
