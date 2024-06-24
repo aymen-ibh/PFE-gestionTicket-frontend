@@ -107,7 +107,7 @@ export class RegistrationComponent implements OnInit {
         response => {
 
             this.messageError = 'Registration with success';
-            this.router.navigateByUrl('/home');
+            this.router.navigateByUrl('/');
 
         },
         error => {

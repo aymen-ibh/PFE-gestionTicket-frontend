@@ -29,8 +29,8 @@ import { ProjectTicketsListComponent } from './frontoffice/ticket/project-ticket
 const routes: Routes = [
   {path: '', component: LoginComponent},
   {path: 'signup', component: RegistrationComponent},
-  {path: 'password-change', component: PasswordResetComponent},
-  {path: 'password-reset', component: PasswordChangeComponent},
+  {path: 'password-reset', component: PasswordResetComponent},
+  {path: 'password-change', component: PasswordChangeComponent},
   {path: 'home', component: HomeComponent, children:[
   {path: 'supervisorsList', component: SupervisorsListComponent},//Admin
   {path: 'societiesList', component: SocietiesListComponent},//Admin
