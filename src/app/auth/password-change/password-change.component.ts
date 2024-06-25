@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CustomToastServiceService } from 'src/app/service/custom-toast-service.service';
+import { MessageHandle } from 'src/app/errors/message-handle';
 
 function passwordMatchValidator(g: FormGroup) {
   return g.get('newPassword')!.value === g.get('confirmPassword')!.value
@@ -20,6 +22,8 @@ export class PasswordChangeComponent implements OnInit {
 
   constructor(private fb: FormBuilder,
               private authService: AuthService,
+              private customToastService: CustomToastServiceService,
+              private router: Router,
               private route: ActivatedRoute) { }
 
   ngOnInit(): void {
@@ -36,6 +40,10 @@ export class PasswordChangeComponent implements OnInit {
       this.authService.resetPassword(this.token, this.resetPasswordForm.get('newPassword')!.value).subscribe(
         (response) => {
           console.log("Mot de passe réinitialisé avec succès.");
+          MessageHandle.handleSuccResetPassword(this.customToastService);
+          setTimeout(() => {
+            this.router.navigate(['/']);
+          }, 3000);
         },
         (error) => {
           console.error("Erreur lors de la réinitialisation du mot de passe.");

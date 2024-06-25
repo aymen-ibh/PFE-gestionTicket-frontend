@@ -26,11 +26,17 @@
                                     <div class="mb-3">
                                         <label class="form-label" for="project-title-input">Project Title</label>
                                         <input formControlName="nomProjet" type="text" class="form-control" id="project-title-input" placeholder="Enter project title" required>
+                                        <div *ngIf="projectForm.get('nomProjet')?.invalid && projectForm.get('nomProjet')?.touched" class="text-danger">
+                                          Project name is required.
+                                        </div>
                                     </div>
 
                                     <div class="mb-3">
                                         <label class="form-label" for="project-start-input">Project Start Date</label>
                                         <input formControlName="datedebutProjet" type="date" class="form-control" id="project-start-input" placeholder="" required>
+                                        <div *ngIf="projectForm.get('datedebutProjet')?.invalid && projectForm.get('datedebutProjet')?.touched" class="text-danger">
+                                          Start date is required.
+                                        </div>
                                     </div>
 
                                     <div class="mb-3">
@@ -61,6 +67,12 @@
                                             <div>
                                                 <label for="datepicker-deadline-input" class="form-label">Deadline</label>
                                                 <input formControlName="dateFinProjet" type="date" class="form-control" id="datepicker-deadline-input" placeholder="Enter due date" data-provider="flatpickr">
+                                                <div *ngIf="projectForm.get('dateFinProjet')?.invalid && projectForm.get('dateFinProjet')?.touched" class="text-danger">
+                                                  End date is required.
+                                                </div>
+                                            </div>
+                                            <div *ngIf="projectForm.errors?.['dateInvalid'] && projectForm.get('datedebutProjet')?.value && projectForm.get('dateFinProjet')?.value" class="text-danger">
+                                              End date must be greater than start date.
                                             </div>
                                         </div>
                                     </div>
@@ -69,9 +81,9 @@
                             </div>
                             <!-- end card -->
 
-                           
+
                             <!-- end card -->
-                           
+
                         </div>
                         <!-- end col -->
                         <div class="col-lg-4">
@@ -132,7 +144,7 @@
                 <!-- container-fluid -->
 
 
-   
+
 
 
 

@@ -11,6 +11,7 @@ import { Manager } from 'src/app/model/manager';
 import { MessageHandle } from 'src/app/errors/message-handle';
 import { CustomToastServiceService } from 'src/app/service/custom-toast-service.service';
 import { Router } from '@angular/router';
+import { CustomValidators } from 'src/app/validators/custom-validators';
 
 @Component({
   selector: 'app-project-create',
@@ -43,7 +44,7 @@ export class ProjectCreateComponent implements OnInit {
                   isActif: null,
                   client: null,
                   manager: null,
-                })
+                }, {validator: CustomValidators.dateLessThan('datedebutProjet', 'dateFinProjet') });
               }
 
   ngOnInit(): void {
