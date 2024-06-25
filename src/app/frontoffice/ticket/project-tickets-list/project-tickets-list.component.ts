@@ -18,6 +18,11 @@ export class ProjectTicketsListComponent implements OnInit {
   projectTickets!:Ticket[]
   ticketForm!: FormGroup;
 
+  totalTickets: number = 0;
+  pendingTickets: number = 0;
+  doneTickets: number = 0;
+  suspendedTickets: number = 0;
+
   constructor(private ticketService: TicketService,
               private route: ActivatedRoute,
               private router: Router,
@@ -83,6 +88,7 @@ export class ProjectTicketsListComponent implements OnInit {
     this.ticketService.getTicketsByProject(Number(idProjet)).subscribe(
       data =>{
         this.projectTickets = data;
+        this.calculateTicketCounts();
         console.log("project tivkets: ",this.projectTickets);
       }, error =>{
         console.log("Errol while loading tickets");
@@ -110,5 +116,13 @@ export class ProjectTicketsListComponent implements OnInit {
         return 'badge bg-secondary-subtle text-secondary text-uppercase';
     }
   }
+
+  calculateTicketCounts(): void {
+    this.totalTickets = this.projectTickets.length;
+    this.pendingTickets = this.projectTickets.filter(ticket => ticket.etat === 'PENDING').length;
+    this.doneTickets = this.projectTickets.filter(ticket => ticket.etat === 'DONE').length;
+    this.suspendedTickets = this.projectTickets.filter(ticket => ticket.etat === 'SUSPENDED').length;
+  }
+
 
 }

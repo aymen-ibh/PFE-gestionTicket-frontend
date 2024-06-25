@@ -18,6 +18,11 @@ export class ClientTicketsComponent implements OnInit {
   clientTickets!: Ticket[];
   ticketForm!: FormGroup;
 
+  totalTickets: number = 0;
+  pendingTickets: number = 0;
+  doneTickets: number = 0;
+  suspendedTickets: number = 0;
+
   constructor(private ticketService: TicketService,
               private route: ActivatedRoute,
               private fb: FormBuilder,
@@ -35,6 +40,7 @@ export class ClientTicketsComponent implements OnInit {
     this.ticketService.getTicketsByClient(Number(idClient)).subscribe(
       data =>{
         this.clientTickets = data;
+        this.calculateTicketCounts();
       },error =>{
         console.log("Errolr while loading data!!");
       }
@@ -102,5 +108,13 @@ export class ClientTicketsComponent implements OnInit {
         return 'badge bg-secondary-subtle text-secondary text-uppercase';
     }
   }
+
+  calculateTicketCounts(): void {
+    this.totalTickets = this.clientTickets.length;
+    this.pendingTickets = this.clientTickets.filter(ticket => ticket.etat === 'PENDING').length;
+    this.doneTickets = this.clientTickets.filter(ticket => ticket.etat === 'DONE').length;
+    this.suspendedTickets = this.clientTickets.filter(ticket => ticket.etat === 'SUSPENDED').length;
+  }
+
 
 }

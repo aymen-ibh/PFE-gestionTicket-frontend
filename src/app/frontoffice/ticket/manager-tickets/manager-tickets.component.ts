@@ -13,6 +13,11 @@ export class ManagerTicketsComponent implements OnInit {
 
   managerTickets!: Ticket[];
 
+  totalTickets: number = 0;
+  pendingTickets: number = 0;
+  doneTickets: number = 0;
+  suspendedTickets: number = 0;
+
   constructor(private ticketService: TicketService,
               private route: ActivatedRoute){}
 
@@ -25,6 +30,7 @@ export class ManagerTicketsComponent implements OnInit {
     this.ticketService.getTicketsByManager(Number(idManager)).subscribe(
       data => {
         this.managerTickets = data;
+        this.calculateTicketCounts();
       }, error => {
         console.log('Error while loading manager tickets!!!');
       }
@@ -46,5 +52,13 @@ export class ManagerTicketsComponent implements OnInit {
         return 'badge bg-secondary-subtle text-secondary text-uppercase';
     }
   }
+
+  calculateTicketCounts(): void {
+    this.totalTickets = this.managerTickets.length;
+    this.pendingTickets = this.managerTickets.filter(ticket => ticket.etat === 'PENDING').length;
+    this.doneTickets = this.managerTickets.filter(ticket => ticket.etat === 'DONE').length;
+    this.suspendedTickets = this.managerTickets.filter(ticket => ticket.etat === 'SUSPENDED').length;
+  }
+
 
 }
