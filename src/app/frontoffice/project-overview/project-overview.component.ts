@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { error } from 'jquery';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Projet } from 'src/app/model/projet';
+import { Ressource } from 'src/app/model/ressource';
 import { ProjetService } from 'src/app/services/projet.service';
+import { RessourceService } from 'src/app/services/ressource.service';
 
 @Component({
   selector: 'app-project-overview',
@@ -12,17 +15,20 @@ import { ProjetService } from 'src/app/services/projet.service';
 export class ProjectOverviewComponent implements OnInit {
 
   project!: Projet;
+  listRessource!: Ressource[];
 
   constructor(private route: ActivatedRoute,
               private projectService: ProjetService,
+              private ressourceService: RessourceService,
               private router: Router,
               public authService: AuthService) { }
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
-      const idProjet = +params.get('idProjet')!; // '+' convertit la chaîne en nombre
-      this.loadProject(idProjet);
-    });
+
+      const idProjet = this.route.snapshot.paramMap.get('idProjet');
+      this.loadProject(Number(idProjet));
+      this.loadProjectRessources(Number(idProjet));
+
   }
 
   public loadProject(idProjet: number){
@@ -33,6 +39,16 @@ export class ProjectOverviewComponent implements OnInit {
     error =>{
       console.log("Erreur lors de la récupération du projet");
     });
+  }
+
+  public loadProjectRessources(idProjet: number){
+    this.ressourceService.getRessourcesByProjectId(idProjet).subscribe(
+      data =>{
+        this.listRessource = data;
+      },error =>{
+        console.log("Error while loading members!!");
+      }
+    );
   }
 
   public viewTickets(idProjet: number, event: MouseEvent){

@@ -34,6 +34,10 @@ export class RessourceService {
     return this.http.get<Ressource[]>(`${this.host}/ressource/ticket/${idSociete}/${idTicket}`)
   }
 
+  public getRessourcesByProjectId(idProjet: number): Observable<any[]> {
+    return this.http.get<Ressource[]>(`${this.host}/ressource/projectRessources/${idProjet}`);
+  }
+
   public filterRessource(criteria: RessourceFilterCriteria):Observable<any>{
     return this.http.post<Ressource[]>(`${this.host}/ressource/search`,criteria);
   }
