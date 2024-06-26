@@ -6,6 +6,7 @@ import { AuthService } from 'src/app/auth/auth.service';
 import { Client } from 'src/app/model/client';
 import { ClientFilterCriteria } from 'src/app/model/client-filter-criteria';
 import { ClientService } from 'src/app/services/client.service';
+import { ProjetService } from 'src/app/services/projet.service';
 
 declare var $: any;
 @Component({
@@ -23,9 +24,11 @@ export class ClientManagementComponent implements OnInit {
   selectedClient: Client = new Client();
   isList:any=false;
   filterText: any;
+  clientProjectCounts: { [key: number]: number } = {};
   constructor(private router: Router,
               private authService: AuthService,
               private clientService: ClientService,
+              private projetService: ProjetService,
               private fb: FormBuilder,
               private fbFilter: FormBuilder) {
                 this.filterForm = this.fbFilter.group({
@@ -136,6 +139,7 @@ export class ClientManagementComponent implements OnInit {
       data => {
         this.listClients = data;
         console.log("clients: ", this.listClients);
+        this.countClientProjects();
       },
       error => {
         console.error('Erreur lors de la récupération des clients', error);
@@ -176,6 +180,20 @@ export class ClientManagementComponent implements OnInit {
       }
 
     )
+  }
+
+  countClientProjects(): void {
+    this.listClients.forEach(client => {
+      this.projetService.countClientProejcts(client.userId).subscribe(
+        count => {
+          console.log(`Count for manager ${client.userId}: ${count}`);
+          this.clientProjectCounts[client.userId] = count;
+        },
+        error => {
+          console.error('Error while loading project count for manager', error);
+        }
+      );
+    });
   }
 
 }

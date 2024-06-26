@@ -35,4 +35,11 @@ export class ProjetService {
   public filterProject(criteria: ProjetFilterCriteria){
     return this.http.post<Projet[]>(`${this.host}/projet/search`, criteria);
   }
+
+  public countManagerProjects(managerId: number): Observable<number>{
+    return this.http.get<number>(`${this.host}/projet/count/manager/${managerId}`);
+  }
+  public countClientProejcts(clientId: number): Observable<number>{
+    return this.http.get<number>(`${this.host}/projet/count/client/${clientId}`);
+  }
 }

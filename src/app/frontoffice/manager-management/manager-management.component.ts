@@ -2,11 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import * as bootstrap from 'bootstrap';
+import { error } from 'jquery';
+import { count } from 'rxjs';
 import { AuthService } from 'src/app/auth/auth.service';
 import { Manager } from 'src/app/model/manager';
 import { ManagerFilterCriteria } from 'src/app/model/manager-filter-criteria';
 import { ClientService } from 'src/app/services/client.service';
 import { ManagerService } from 'src/app/services/manager.service';
+import { ProjetService } from 'src/app/services/projet.service';
 
 @Component({
   selector: 'app-manager-management',
@@ -22,10 +25,12 @@ export class ManagerManagementComponent implements OnInit {
   selectedManager: Manager = new Manager();
   isList:any=false;
   filterText: any;
+  managerProjectCounts: { [key: number]: number } = {};
 
   constructor(private router: Router,
               private authService: AuthService,
               private managerService: ManagerService,
+              private projetService: ProjetService,
               private fb: FormBuilder,
               private fbFilter: FormBuilder) {
                 this.filterForm = this.fbFilter.group({
@@ -141,6 +146,7 @@ export class ManagerManagementComponent implements OnInit {
         data => {
           this.listManagers = data;
           console.log("managers: ", this.listManagers);
+          this.countManagerProjects();
         },
         error => {
           console.error('Erreur lors de la récupération des cmanagers', error);
@@ -181,6 +187,20 @@ export class ManagerManagementComponent implements OnInit {
         }
 
       )
+    }
+
+    countManagerProjects(): void {
+      this.listManagers.forEach(manager => {
+        this.projetService.countManagerProjects(manager.userId).subscribe(
+          count => {
+            console.log(`Count for manager ${manager.userId}: ${count}`);
+            this.managerProjectCounts[manager.userId] = count;
+          },
+          error => {
+            console.error('Error while loading project count for manager', error);
+          }
+        );
+      });
     }
 
 }
