@@ -10,14 +10,14 @@
                         <div class="row g-4">
                             <div class="col-auto">
                                 <div class="avatar-lg">
-                                    <img src="assets/images/users/avatar-1.jpg" alt="user-img" class="img-thumbnail rounded-circle" />
+                                    <img [src]="client.photo" alt="user-img" class="img-thumbnail rounded-circle" />
                                 </div>
                             </div>
                             <!--end col-->
                             <div class="col">
                                 <div class="p-2">
-                                    <h3 class="text-white mb-1">Anna Adame</h3>
-                                    <p class="text-white text-opacity-75">Owner & Founder</p>
+                                    <h3 class="text-white mb-1">{{client.firstName}} {{client.lastName}}</h3>
+                                    <p class="text-white text-opacity-75">{{client.role}}</p>
                                     <div class="hstack text-white-50 gap-1">
                                         <div class="me-2"><i class="ri-map-pin-user-line me-1 text-white text-opacity-75 fs-16 align-middle"></i>California, United States</div>
                                         <div>
@@ -104,24 +104,17 @@
                                                                 <tbody>
                                                                     <tr>
                                                                         <th class="ps-0" scope="row">Full Name :</th>
-                                                                        <td class="text-muted">Anna Adame</td>
+                                                                        <td class="text-muted">{{client.firstName}} {{client.lastName}}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <th class="ps-0" scope="row">Mobile :</th>
-                                                                        <td class="text-muted">+(1) 987 6543</td>
-                                                                    </tr>
+
                                                                     <tr>
                                                                         <th class="ps-0" scope="row">E-mail :</th>
-                                                                        <td class="text-muted">daveadame@velzon.com</td>
+                                                                        <td class="text-muted">{{client.email}}</td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <th class="ps-0" scope="row">Location :</th>
-                                                                        <td class="text-muted">California, United States
-                                                                        </td>
-                                                                    </tr>
+
                                                                     <tr>
                                                                         <th class="ps-0" scope="row">Joining Date</th>
-                                                                        <td class="text-muted">24 Nov 2021</td>
+                                                                        <td class="text-muted">{{client.creationDate | date : 'd MMM,YY' }}</td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -180,131 +173,7 @@
                                                     </div><!-- end card body -->
                                                 </div><!-- end card -->
 
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="d-flex align-items-center mb-4">
-                                                            <div class="flex-grow-1">
-                                                                <h5 class="card-title mb-0">Suggestions</h5>
-                                                            </div>
-                                                            <div class="flex-shrink-0">
-                                                                <div class="dropdown">
-                                                                    <a href="#" role="button" id="dropdownMenuLink2" data-bs-toggle="dropdown" aria-expanded="false">
-                                                                        <i class="ri-more-2-fill fs-14"></i>
-                                                                    </a>
 
-                                                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuLink2">
-                                                                        <li><a class="dropdown-item" href="#">View</a></li>
-                                                                        <li><a class="dropdown-item" href="#">Edit</a></li>
-                                                                        <li><a class="dropdown-item" href="#">Delete</a></li>
-                                                                    </ul>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div>
-                                                            <div class="d-flex align-items-center py-3">
-                                                                <div class="avatar-xs flex-shrink-0 me-3">
-                                                                    <img src="assets/images/users/avatar-3.jpg" alt="" class="img-fluid rounded-circle" />
-                                                                </div>
-                                                                <div class="flex-grow-1">
-                                                                    <div>
-                                                                        <h5 class="fs-14 mb-1">Esther James</h5>
-                                                                        <p class="fs-13 text-muted mb-0">Frontend Developer</p>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-shrink-0 ms-2">
-                                                                    <button type="button" class="btn btn-sm btn-outline-success"><i class="ri-user-add-line align-middle"></i></button>
-                                                                </div>
-                                                            </div>
-                                                            <div class="d-flex align-items-center py-3">
-                                                                <div class="avatar-xs flex-shrink-0 me-3">
-                                                                    <img src="assets/images/users/avatar-4.jpg" alt="" class="img-fluid rounded-circle" />
-                                                                </div>
-                                                                <div class="flex-grow-1">
-                                                                    <div>
-                                                                        <h5 class="fs-14 mb-1">Jacqueline Steve</h5>
-                                                                        <p class="fs-13 text-muted mb-0">UI/UX Designer</p>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-shrink-0 ms-2">
-                                                                    <button type="button" class="btn btn-sm btn-outline-success"><i class="ri-user-add-line align-middle"></i></button>
-                                                                </div>
-                                                            </div>
-                                                            <div class="d-flex align-items-center py-3">
-                                                                <div class="avatar-xs flex-shrink-0 me-3">
-                                                                    <img src="assets/images/users/avatar-5.jpg" alt="" class="img-fluid rounded-circle" />
-                                                                </div>
-                                                                <div class="flex-grow-1">
-                                                                    <div>
-                                                                        <h5 class="fs-14 mb-1">George Whalen</h5>
-                                                                        <p class="fs-13 text-muted mb-0">Backend Developer</p>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="flex-shrink-0 ms-2">
-                                                                    <button type="button" class="btn btn-sm btn-outline-success"><i class="ri-user-add-line align-middle"></i></button>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div><!-- end card body -->
-                                                </div>
-                                                <!--end card-->
-
-                                                <div class="card">
-                                                    <div class="card-body">
-                                                        <div class="d-flex align-items-center mb-4">
-                                                            <div class="flex-grow-1">
-                                                                <h5 class="card-title mb-0">Popular Posts</h5>
-                                                            </div>
-                                                            <div class="flex-shrink-0">
-                                                                <div class="dropdown">
-                                                                    <a href="#" role="button" id="dropdownMenuLink1" data-bs-toggle="dropdown" aria-expanded="false">
-                                                                        <i class="ri-more-2-fill fs-14"></i>
-                                                                    </a>
-
-                                                                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuLink1">
-                                                                        <li><a class="dropdown-item" href="#">View</a></li>
-                                                                        <li><a class="dropdown-item" href="#">Edit</a></li>
-                                                                        <li><a class="dropdown-item" href="#">Delete</a></li>
-                                                                    </ul>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex mb-4">
-                                                            <div class="flex-shrink-0">
-                                                                <img src="assets/images/small/img-4.jpg" alt="" height="50" class="rounded" />
-                                                            </div>
-                                                            <div class="flex-grow-1 ms-3 overflow-hidden">
-                                                                <a href="javascript:void(0);">
-                                                                    <h6 class="text-truncate fs-14">Design your apps in your own way</h6>
-                                                                </a>
-                                                                <p class="text-muted mb-0">15 Dec 2021</p>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex mb-4">
-                                                            <div class="flex-shrink-0">
-                                                                <img src="assets/images/small/img-5.jpg" alt="" height="50" class="rounded" />
-                                                            </div>
-                                                            <div class="flex-grow-1 ms-3 overflow-hidden">
-                                                                <a href="javascript:void(0);">
-                                                                    <h6 class="text-truncate fs-14">Smartest Applications for Business</h6>
-                                                                </a>
-                                                                <p class="text-muted mb-0">28 Nov 2021</p>
-                                                            </div>
-                                                        </div>
-                                                        <div class="d-flex">
-                                                            <div class="flex-shrink-0">
-                                                                <img src="assets/images/small/img-6.jpg" alt="" height="50" class="rounded" />
-                                                            </div>
-                                                            <div class="flex-grow-1 ms-3 overflow-hidden">
-                                                                <a href="javascript:void(0);">
-                                                                    <h6 class="text-truncate fs-14">How to get creative in your work</h6>
-                                                                </a>
-                                                                <p class="text-muted mb-0">21 Nov 2021</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--end card-body-->
-                                                </div>
-                                                <!--end card-->
                                             </div>
                                             <!--end col-->
                                             <div class="col-xxl-9">
@@ -323,7 +192,7 @@
                                                                     </div>
                                                                     <div class="flex-grow-1 overflow-hidden">
                                                                         <p class="mb-1">Designation :</p>
-                                                                        <h6 class="text-truncate mb-0">Lead Designer / Developer</h6>
+                                                                        <h6 class="text-truncate mb-0">{{client.role}}</h6>
                                                                     </div>
                                                                 </div>
                                                             </div>
