@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from 'src/environments/environment';
@@ -38,6 +38,16 @@ export class UserServiceService {
       default:
         throw new Error('Unknown role');
     }
+  }
+
+  uploadProfilePhoto(userId: number, base64Photo: string): Observable<any> {
+    const body = {userId, base64Photo};
+
+    return this.http.post<any>(`${this.host}/user/update-photo`, body, {
+      headers: new HttpHeaders({
+        'Content-Type' : 'application/json'
+      })
+    });
   }
 
 }

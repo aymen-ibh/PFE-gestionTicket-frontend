@@ -60,4 +60,31 @@ export class ProfileSettingsComponent implements OnInit {
     }
   }
 
+  photo: any;
+  recuperPhotoColis(fileInput: any): void {
+    const file = fileInput.target.files[0];
+    const fileReader = new FileReader();
+    fileReader.readAsDataURL(file);
+    fileReader.onload = (e: any) => {
+      if (fileReader.result) {
+        const base64Photo = (fileReader.result as string); // Retirer le préfixe "data:image/jpeg;base64,"
+        this.updatePhoto(base64Photo);
+      } else {
+        console.error('FileReader result is null');
+      }
+    };
+  }
+
+  updatePhoto(base64Photo: string): void {
+    const userId  = localStorage.getItem('userId');
+    this.userService.uploadProfilePhoto(Number(userId), base64Photo).subscribe(
+      response => {
+        console.log("Profile photo updated successfully!", response);
+        this.user.photo = `${base64Photo}`;
+      }, error => {
+        console.log("Error while updated profile photo!!",error);
+      }
+    )
+  }
+
 }
