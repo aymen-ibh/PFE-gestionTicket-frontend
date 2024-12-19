@@ -67,12 +67,115 @@
                                      </form>
                                     </div>
 
-                                    <div class="mb-4">
-                                      <select [(ngModel)]="selectedIdRessource" type="number" class="form-control" *ngIf="isAfected">
-                                        <option [ngValue]="null">Choose Ressource..</option>
-                                        <option *ngFor="let ressource of listAvailableRessources" [value]="ressource.idRessource">{{ressource.firstName}} {{ressource.lastName}}</option>
+                                    <div class="mb-4" *ngIf="isAfected">
+
+                                      <label class="form-label" >Mode d'affectation</label><br>
+                                      <div class="form-check form-check-inline" >
+                                        <input
+                                          class="form-check-input"
+                                          type="radio"
+                                          id="normalAssign"
+                                          name="assignMode"
+                                          [(ngModel)]="assignMode"
+                                          value="normal"
+                                          checked
+                                        />
+                                        <label class="form-check-label" for="normalAssign">Affectation Normale</label>
+                                      </div>
+                                      <div class="form-check form-check-inline" >
+                                        <input
+                                          class="form-check-input"
+                                          type="radio"
+                                          id="matchingAssign"
+                                          name="assignMode"
+                                          [(ngModel)]="assignMode"
+                                          value="matching"
+                                        />
+                                        <label class="form-check-label" for="matchingAssign">Matching</label>
+                                      </div>
+
+                                    </div>
+
+                                    <!-- Affichage dynamique basé sur le mode choisi -->
+                                    <div *ngIf="assignMode === 'normal' && isAfected" class="mb-4">
+                                      <label class="form-label">Choisir une Ressource</label>
+                                      <select
+                                        [(ngModel)]="selectedIdRessource"
+                                        type="number"
+                                        class="form-control"
+                                      >
+                                        <option [ngValue]="null">Choose Ressource...</option>
+                                        <option
+                                          *ngFor="let ressource of listAvailableRessources"
+                                          [value]="ressource.idRessource"
+                                        >
+                                          {{ ressource.firstName }} {{ ressource.lastName }}
+                                        </option>
                                       </select>
                                     </div>
+                                    <div *ngIf="assignMode === 'matching'" class="mb-4">
+                                      <label class="form-label">Ressources Recommandées</label>
+                                      <ul class="list-group">
+                                        <li
+                                          class="list-group-item"
+                                          *ngFor="let match of listMatchingRessources"
+                                          [class.active]="selectedIdRessource === match.idRessource"
+                                          (click)="onSelectResource(match.idRessource)"
+                                        >
+                                          <strong>{{ match.firstName }} {{ match.lastName }}</strong>
+                                          <span class="badge bg-success ms-2">{{ match.compatibility }}% Compatibilité</span>
+                                          <!-- Bouton pour voir les détails -->
+                                          <button
+                                          class="btn btn-link text-primary"
+                                          [ngClass]="{'text-white': selectedIdRessource === match.idRessource, 'text-primary': selectedIdRessource !== match.idRessource}"
+                                          (click)="showDetails(match); $event.stopPropagation()"
+                                          type="button"
+                                        >
+                                          Details
+                                        </button>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                    <!-- Modale pour afficher les détails -->
+                                      <div
+                                      class="modal fade"
+                                      id="detailsModal"
+                                      tabindex="-1"
+                                      aria-labelledby="detailsModalLabel"
+                                      aria-hidden="true"
+                                      >
+                                      <div class="modal-dialog">
+                                        <div class="modal-content">
+                                          <div class="modal-header">
+                                            <h5 class="modal-title" id="detailsModalLabel">Détails de Compatibilité</h5>
+                                            <button
+                                              type="button"
+                                              class="btn-close"
+                                              data-bs-dismiss="modal"
+                                              aria-label="Close"
+                                            ></button>
+                                          </div>
+                                          <div class="modal-body">
+                                            <p><strong>Nom :</strong> {{ selectedResource?.firstName }} {{ selectedResource?.lastName }}</p>
+                                            <p><strong>Compatibilité :</strong> {{ selectedResource?.compatibility }}%</p>
+                                            <p><strong>Compétences :</strong> {{ selectedResource?.skills.join(', ') }}</p>
+                                            <p><strong>Expérience :</strong> {{ selectedResource?.experience }} ans</p>
+                                            <p><strong>Commentaires :</strong> {{ selectedResource?.comments }}</p>
+                                          </div>
+                                          <div class="modal-footer">
+                                            <button
+                                              type="button"
+                                              class="btn btn-secondary"
+                                              data-bs-dismiss="modal"
+                                            >
+                                              Fermer
+                                            </button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                      </div>
+
+
                                     <div class="hstack gap-2 mb-4">
                                       <button class="btn btn-primary btn-sm" (click)="onUpdateTicket()"><i class="ri-save-line align-bottom me-1"></i> Save</button>
                                       <button class="btn btn-success btn-sm" (click)="onAssignRessource()" *ngIf="isAfected">

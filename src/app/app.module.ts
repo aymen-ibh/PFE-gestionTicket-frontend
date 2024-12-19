@@ -45,6 +45,12 @@ import { MyProfileComponent } from './frontoffice/my-profile/my-profile.componen
 import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/client-tickets.component';
 import { ProjectTicketsListComponent } from './frontoffice/ticket/project-tickets-list/project-tickets-list.component';
 import { ProgressBarModule } from 'primeng/progressbar';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { SkillsManagementComponent } from './frontoffice/skills-management/skills-management.component';
+import { PowerbiReportComponent } from './frontoffice/powerbi-report/powerbi-report.component';
+import { SafeUrlPipe } from './safe-url.pipe';
 
 
 
@@ -81,6 +87,9 @@ import { ProgressBarModule } from 'primeng/progressbar';
     MyProfileComponent,
     ClientTicketsComponent,
     ProjectTicketsListComponent,
+    SkillsManagementComponent,
+    PowerbiReportComponent,
+    SafeUrlPipe,
   ],
   imports: [
     BrowserModule,
@@ -95,7 +104,10 @@ import { ProgressBarModule } from 'primeng/progressbar';
     BrowserAnimationsModule,
     ToastrModule.forRoot(),
     DragDropModule,
-    ProgressBarModule
+    ProgressBarModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatAutocompleteModule,
   ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [

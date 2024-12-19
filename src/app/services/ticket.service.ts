@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { Ticket } from '../model/ticket';
 import { Observable } from 'rxjs';
+import { AuthService } from '../auth/auth.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ import { Observable } from 'rxjs';
 export class TicketService {
 
   private host: string = environment.apiUrl;
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private authService: AuthService) { }
 
   public addTicket(idProjet: number, ticket: Ticket){
     return this.http.post<Ticket>(`${this.host}/ticket/${idProjet}/addTicket`, ticket);
@@ -59,4 +60,20 @@ export class TicketService {
   public updateTicket(idTicket: number, ticket: Ticket): Observable<Ticket>{
     return this.http.put<Ticket>(`${this.host}/ticket/updateTicket/${idTicket}`, ticket);
   }
+
+  public getSuggestedRessources(idticket: number): Observable<any[]>{
+    return this.http.get<any[]>(`${this.host}/ticket/${idticket}/suggested-match`);
+  }
+
+  // BI Services
+
+  public getTicketCountByStatus(): Observable<any> {
+    const idSociete = this.authService.getIdSociete();
+    if (idSociete){
+      return this.http.get<any>(`${this.host}/bi-api/ticketCountByStatus?idSociete=${idSociete}`)
+    }else {
+      throw new Error('ID Société non trouvé');
+    }
+  }
+
 }

@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, HostListener, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
+import * as bootstrap from 'bootstrap';
 import { error } from 'jquery';
 import { ToastrService } from 'ngx-toastr';
 import { AuthService } from 'src/app/auth/auth.service';
@@ -24,9 +25,19 @@ export class TicketDetailsComponent {
   ticket!: Ticket;
   private storage = localStorage;
   isAfected=false;
+  assignMode: string = 'normal'; // Mode par défaut
   selectedIdRessource!: number;
+  selectedResource: any = null; // Détails de la ressource sélectionnée
   userRole:string = '';
   budgetForm!: FormGroup;
+
+  // Listes des ressources
+  listAvailableRessources : any[] = [
+    { idRessource: 1, firstName: 'John', lastName: 'Doe' },
+    { idRessource: 2, firstName: 'Jane', lastName: 'Smith' },
+  ];
+  listMatchingRessources : any[] = [];
+
   constructor(private ticketService: TicketService,
               private authService: AuthService,
               private ressourceService: RessourceService,
@@ -48,6 +59,13 @@ export class TicketDetailsComponent {
     this.loadAvailableRessources();
     this.userRole = this.authService.getRole();
     this.initForm();
+    const ticketId = this.route.snapshot.paramMap.get('idTicket');
+    this.fetchSuggestedResources(Number(ticketId));
+    // Réinitialiser l'état après la fermeture de la modale
+    const detailsModal = document.getElementById('detailsModal');
+    detailsModal?.addEventListener('hidden.bs.modal', () => {
+      this.selectedResource = null; // Réinitialise la ressource sélectionnée
+    });
   }
 
   initForm(){
@@ -224,7 +242,6 @@ export class TicketDetailsComponent {
     )
   }
 
-  listAvailableRessources: any[] = [];
   loadAvailableRessources() {
     const idTicket = this.route.snapshot.paramMap.get('idTicket');
     const idSociete = this.storage.getItem('idSociete');
@@ -235,6 +252,36 @@ export class TicketDetailsComponent {
         console.log('Error while loading ressources!!!', error);
       }
     )
+  }
+
+  // Récupérer les suggestions depuis le backend
+  fetchSuggestedResources(ticketId :number): void {
+    this.ticketService.getSuggestedRessources(ticketId).subscribe(
+      (data) => {
+        this.listMatchingRessources = data;
+        console.log("valeur de ticketId : ",ticketId);
+        console.log('Suggestions reçues:', data);
+      },
+      (error) => {
+        console.error('Erreur lors de la récupération des suggestions', error);
+        console.error('Statut HTTP:', error.status);
+        console.error('Message:', error.message);
+        console.error('Détails:', error.error);
+      }
+    );
+  }
+
+  onSelectResource(resourceId: number): void {
+    this.selectedIdRessource = resourceId;
+    console.log('Resource selected:', this.selectedIdRessource);
+  }
+   // Afficher les détails dans la modale
+   showDetails(resource: any): void {
+    this.selectedResource = resource;
+    const detailsModal = new bootstrap.Modal(
+      document.getElementById('detailsModal')!
+    );
+    detailsModal.show();
   }
 
 

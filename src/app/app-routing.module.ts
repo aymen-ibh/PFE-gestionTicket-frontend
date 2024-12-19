@@ -25,6 +25,8 @@ import { ManagerTicketsComponent } from './frontoffice/ticket/manager-tickets/ma
 import { MyProfileComponent } from './frontoffice/my-profile/my-profile.component';
 import { ClientTicketsComponent } from './frontoffice/ticket/client-tickets/client-tickets.component';
 import { ProjectTicketsListComponent } from './frontoffice/ticket/project-tickets-list/project-tickets-list.component';
+import { SkillsManagementComponent } from './frontoffice/skills-management/skills-management.component';
+import { PowerbiReportComponent } from './frontoffice/powerbi-report/powerbi-report.component';
 
 const routes: Routes = [
   {path: '', component: LoginComponent},
@@ -32,6 +34,8 @@ const routes: Routes = [
   {path: 'password-reset', component: PasswordResetComponent},
   {path: 'password-change', component: PasswordChangeComponent},
   {path: 'home', component: HomeComponent, children:[
+    {path: 'powerbi-report', component: PowerbiReportComponent},
+    {path: 'skillsManagement', component: SkillsManagementComponent},
   {path: 'supervisorsList', component: SupervisorsListComponent},//Admin
   {path: 'societiesList', component: SocietiesListComponent},//Admin
   {path: 'clientManagement', component: ClientManagementComponent},//superviseur

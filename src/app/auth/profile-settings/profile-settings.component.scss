@@ -1,0 +1,112 @@
+.autocomplete {
+  position: relative;
+  width: 100%;
+}
+
+.autocomplete input {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.autocomplete-list li {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.autocomplete-list li:hover {
+  background-color: #f0f0f0;
+}
+.spinner {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #555;
+}
+
+
+
+.competences-list {
+  margin: 20px auto;
+  max-width: 800px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.competences-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.competence-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+}
+
+.competence-info h5 {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.competence-info p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.actions button {
+  margin-left: 10px;
+}
+
+.actions .btn {
+  font-size: 0.85em;
+}
+
+.statut span {
+  font-weight: bold;
+}
+
+.statut .EnAttente {
+  color: orange;
+}
+
+.statut .Validée {
+  color: green;
+}
+
+.statut .Refusée {
+  color: red;
+}
+
+.actions button i {
+  font-size: 1.2em;
+}
+
+.actions .btn-outline-primary:hover i {
+  color: #0d6efd;
+}
+
+.actions .btn-outline-danger:hover i {
+  color: #dc3545;
+}

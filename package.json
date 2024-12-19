@@ -36,6 +36,7 @@
     "ngx-translate": "^0.0.1-security",
     "primeng": "^15.2.0",
     "rxjs": "~7.5.0",
+    "saas-ticket-front": "file:",
     "tslib": "^2.3.0",
     "zone.js": "~0.11.4"
   },
